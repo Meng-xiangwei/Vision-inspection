@@ -1,0 +1,10 @@
+ # dataset path
+train: ./train/images
+val: ./test/images/
+test: ./test/images
+
+# number of classes
+nc: 4
+
+# class names
+names: ['grapes','no','stem','unripe']

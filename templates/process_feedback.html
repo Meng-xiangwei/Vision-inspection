@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1 class="mb-4">处理反馈</h1>
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <p><strong>用户:</strong> {{ feedback.user.username }}</p>
+            <p><strong>反馈内容:</strong> {{ feedback.message }}</p>
+            <form method="post">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="admin_reply">回复内容:</label>
+                    <textarea name="admin_reply" id="admin_reply" class="form-control" rows="3" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">提交回复</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,10 @@
+ # dataset path
+train: D:/数据集/data/train/images
+val: D:/数据集/data/val/images
+test: D:/数据集/data/test/images
+
+# number of classes
+nc: 4
+
+# class names
+names: ['grapes','no','stem','unripe']

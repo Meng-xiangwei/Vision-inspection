@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1 class="mb-4 text-center">管理页面</h1>
+    <div class="row justify-content-center">
+        <!-- 公告管理 -->
+        <div class="col-md-4 mb-3">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="fas fa-bullhorn fa-3x mb-3 text-primary"></i>
+                    <h5 class="card-title">公告管理</h5>
+                    <p class="card-text">管理网站公告</p>
+                    <a href="{% url 'announcement_management' %}" class="btn btn-primary">进入</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 意见反馈 -->
+        <div class="col-md-4 mb-3">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="fas fa-comments fa-3x mb-3 text-info"></i>
+                    <h5 class="card-title">意见反馈</h5>
+                    <p class="card-text">处理用户反馈</p>
+                    <a href="{% url 'manage_feedback' %}" class="btn btn-info">进入</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 用户管理 -->
+        <div class="col-md-4 mb-3">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="fas fa-users fa-3x mb-3 text-success"></i>
+                    <h5 class="card-title">用户管理</h5>
+                    <p class="card-text">管理用户账户</p>
+                    <a href="{% url 'manage_users' %}" class="btn btn-success">进入</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

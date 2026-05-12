@@ -1,0 +1,223 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}多模态视觉分析中枢{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* =========================================================
+           1. 全局科技风底色 (深空蓝黑) - 彻底释放全屏
+           ========================================================= */
+        html, body {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            background-color: #0b132b;
+            background-image: url('https://img.alicdn.com/tfs/TB184VIC2iTBuNjSszfXXXoKVXa-1920-1080.png');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            font-family: 'Nunito', "Microsoft YaHei", sans-serif;
+            color: #e0e0e0;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden; /* 防止横向溢出 */
+        }
+
+        /* 科技感全局滚动条 */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: rgba(11, 19, 43, 0.8); }
+        ::-webkit-scrollbar-thumb { background: #3a506b; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #00e5ff; }
+
+        /* =========================================================
+           2. 极客风半透明导航栏 (Cyber Navbar) - 贴合顶部边缘
+           ========================================================= */
+        .cyber-navbar {
+            background-color: rgba(4, 28, 52, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 229, 255, 0.3);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+            padding: 10px 20px;
+            margin-bottom: 0; /* 🚨 彻底移除底部边距，让下面的全屏内容无缝衔接 */
+            z-index: 1000;
+        }
+
+        .cyber-navbar .navbar-brand {
+            color: #00e5ff !important;
+            font-size: 1.3em;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-shadow: 0 0 10px rgba(0, 229, 255, 0.4);
+        }
+
+        .cyber-navbar .nav-link {
+            color: #a0aab5 !important;
+            font-size: 1.05em;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin: 0 5px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .cyber-navbar .nav-link:hover, .cyber-navbar .nav-link.active {
+            color: #fff !important;
+            text-shadow: 0 0 8px #00e5ff;
+        }
+
+        .cyber-navbar .nav-link::after {
+            content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+            width: 0; height: 2px; background: #00e5ff; transition: width 0.3s;
+            box-shadow: 0 0 8px #00e5ff;
+        }
+        .cyber-navbar .nav-link:hover::after, .cyber-navbar .nav-link.active::after {
+            width: 80%;
+        }
+
+        /* =========================================================
+           3. 通用内容容器 (打破牢笼版)
+           ========================================================= */
+        .base-full-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            padding: 20px; /* 紧贴边缘的呼吸感 */
+            /* 🚨 移除了所有画地为牢的 box-shadow 和 margin，把舞台彻底交还给子页面 */
+        }
+
+        /* 强制兼容旧版 Bootstrap 组件在暗黑模式下的显示 */
+        .card { background-color: rgba(4, 28, 52, 0.6) !important; border: 1px solid rgba(0, 229, 255, 0.2) !important; color: #e0e0e0 !important; }
+        .card-header { background-color: rgba(0, 229, 255, 0.1) !important; border-bottom: 1px solid rgba(0, 229, 255, 0.2) !important; color: #00e5ff !important;}
+        .list-group-item { background-color: transparent !important; border-color: rgba(255,255,255,0.1) !important; color: #e0e0e0 !important; }
+        .text-dark, .text-muted { color: #a0aab5 !important; }
+        .table { color: #e0e0e0 !important; }
+
+        /* =========================================================
+           4. 科技风页脚
+           ========================================================= */
+        .cyber-footer {
+            background-color: #050b14;
+            color: #8d99ae;
+            text-align: center;
+            padding: 10px;
+            border-top: 1px solid rgba(0, 229, 255, 0.2);
+            font-size: 0.85em;
+            margin-top: auto;
+            position: relative;
+            z-index: 10;
+        }
+        .cyber-footer a { color: #00e5ff; text-decoration: none; transition: color 0.3s; }
+        .cyber-footer a:hover { color: #fff; text-shadow: 0 0 5px #00e5ff; }
+
+    </style>
+</head>
+<body>
+
+{% block navbar_block %}
+<nav class="navbar navbar-expand-lg navbar-dark cyber-navbar">
+    <a class="navbar-brand" href="{% url 'home' %}">
+        <i class="fas fa-radar me-2" style="color: #00e5ff;"></i> 葡萄智能决策网
+    </a>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav"
+            aria-controls="navbarNav" aria-expanded="false" aria-label="切换导航" style="border-color: rgba(0,229,255,0.5);">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav">
+            <li class="nav-item">
+                <a class="nav-link {% if active_page == 'home' %}active{% endif %}" href="{% url 'home' %}"><i class="fas fa-home me-1"></i> 指挥舱主页</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link {% if active_page == 'models_view' %}active{% endif %}" href="{% url 'upload_model' %}"><i class="fas fa-cube me-1"></i> 模型库</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link {% if active_page == 'train' %}active{% endif %}" href="{% url 'train:train_model' %}"><i class="fas fa-network-wired me-1"></i> 网络训练</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link {% if active_page == 'predict' %}active{% endif %}" href="{% url 'predict' %}"><i class="fas fa-crosshairs me-1"></i> 视觉检测</a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link {% if active_page == 'hard_samples' %}active{% endif %}" href="/users/hard-samples/"><i class="fas fa-database me-1"></i> 特征矿场</a>            </li>
+            <li class="nav-item">
+                <a class="nav-link {% if active_page == 'federated_dashboard' %}active{% endif %}" href="{% url 'federated:dashboard' %}" style="color: #00ff88 !important; text-shadow: 0 0 5px rgba(0,255,136,0.5);">
+                    <i class="fas fa-globe-asia me-1"></i> 联邦星图
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link {% if active_page == 'profile' %}active{% endif %}" href="{% url 'profile' %}"><i class="fas fa-id-badge me-1"></i> 操作员档案</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link {% if active_page == 'feedback' %}active{% endif %}" href="{% url 'feedback_view' %}"><i class="fas fa-comment-dots me-1"></i> 系统反馈</a>
+            </li>
+            {% if user.is_superuser %}
+                <li class="nav-item">
+                    <a class="nav-link {% if active_page == 'management' %}active{% endif %}" href="{% url 'management' %}"><i class="fas fa-terminal me-1"></i> 超级控制台</a>
+                </li>
+            {% endif %}
+        </ul>
+
+        <ul class="navbar-nav ms-auto">
+        {% if user.is_authenticated %}
+            <li class="nav-item d-flex align-items-center me-3">
+                <span style="color: #00ff88; font-weight: bold; font-family: monospace;">
+                    <i class="fas fa-circle" style="font-size: 0.6em; vertical-align: middle; margin-right: 5px; animation: blinker 2s linear infinite;"></i>
+                    ID: {{ user.get_full_name|default:user.username }}
+                </span>
+            </li>
+            <li class="nav-item d-flex align-items-center">
+                <form method="post" action="{% url 'logout' %}" style="display: inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-link nav-link" style="padding: 0; color: #ff4757 !important;">
+                        <i class="fas fa-power-off"></i> 切断连接
+                    </button>
+                </form>
+            </li>
+        {% else %}
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'login' %}"><i class="fas fa-sign-in-alt me-1"></i> 身份认证</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'register' %}"><i class="fas fa-user-plus me-1"></i> 注册节点</a>
+            </li>
+        {% endif %}
+        </ul>
+    </div>
+</nav>
+{% endblock %}
+
+{% block main_container %}
+<div class="container-fluid base-full-container">
+    {% block content %}
+    {% endblock %}
+</div>
+{% endblock %}
+
+{% block footer_block %}
+<footer class="cyber-footer">
+    <p class="mb-0">
+        <i class="fas fa-shield-alt"></i> &copy; 2026 葡萄成熟度多模态分析中枢 | YOLOv8 + GLM-4 驱动 | <a href="#">系统支持</a>
+    </p>
+</footer>
+{% endblock %}
+
+<script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"></script>
+<script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+
+<style>
+    @keyframes blinker { 50% { opacity: 0.3; } }
+</style>
+
+{% block scripts %}{% endblock %}
+
+</body>
+</html>

@@ -1,0 +1,184 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智慧农业大模型视觉分析平台</title>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <style>
+        /* 全局暗黑科幻背景 */
+        body, html {
+            margin: 0; padding: 0; width: 100%; height: 100%;
+            background: #020d1c url('https://img.alicdn.com/tfs/TB184VIC2iTBuNjSszfXXXoKVXa-1920-1080.png') no-repeat center center;
+            background-size: cover;
+            color: #fff;
+            font-family: "Microsoft YaHei", sans-serif;
+            overflow: hidden; /* 大屏通常不滚动 */
+        }
+
+        /* 顶部炫酷标题栏 */
+        header {
+            height: 80px;
+            background: url('https://img.alicdn.com/tfs/TB1hB1QEFYqK1RjSZLeXXbXppXa-1920-80.png') no-repeat center center; /* 科技感标题背景 */
+            background-size: 100% 100%;
+            text-align: center;
+            line-height: 70px;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 32px;
+            color: #00eaff; /* 霓虹青色 */
+            letter-spacing: 4px;
+            text-shadow: 0 0 10px #00eaff, 0 0 20px #00eaff; /* 发光文字 */
+        }
+
+        /* 主体网格布局：左 25% | 中 50% | 右 25% */
+        .main-container {
+            display: flex;
+            padding: 15px;
+            height: calc(100vh - 80px);
+            box-sizing: border-box;
+            gap: 15px;
+        }
+
+        .panel-left, .panel-right { width: 25%; display: flex; flex-direction: column; gap: 15px; }
+        .panel-center { width: 50%; display: flex; flex-direction: column; }
+
+        /* 科幻感面板组件 */
+        .tech-box {
+            flex: 1;
+            background: rgba(4, 28, 52, 0.6);
+            border: 1px solid rgba(0, 234, 255, 0.3);
+            box-shadow: inset 0 0 20px rgba(0, 234, 255, 0.1); /* 内发光 */
+            position: relative;
+            padding: 15px;
+            border-radius: 4px;
+        }
+
+        /* 面板的四个发光角 (极其经典的科技风细节) */
+        .tech-box::before, .tech-box::after, .tech-box .corner-bottom-left, .tech-box .corner-bottom-right {
+            content: ''; position: absolute; width: 15px; height: 15px;
+            border: 2px solid #00eaff; transition: all 0.3s;
+        }
+        .tech-box::before { top: -1px; left: -1px; border-right: none; border-bottom: none; }
+        .tech-box::after { top: -1px; right: -1px; border-left: none; border-bottom: none; }
+        .tech-box .corner-bottom-left { bottom: -1px; left: -1px; border-right: none; border-top: none; }
+        .tech-box .corner-bottom-right { bottom: -1px; right: -1px; border-left: none; border-top: none; }
+
+        /* 面板标题 */
+        .box-title {
+            color: #fff;
+            font-size: 16px;
+            font-weight: bold;
+            border-left: 4px solid #00eaff;
+            padding-left: 10px;
+            margin-top: 0;
+            margin-bottom: 15px;
+            text-shadow: 0 0 5px #00eaff;
+        }
+
+        /* 中间核心视觉区（放 YOLO 视频/图片） */
+        .center-visual {
+            flex: 1;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid rgba(0, 234, 255, 0.5);
+            background: rgba(0, 0, 0, 0.5);
+            box-shadow: 0 0 30px rgba(0, 234, 255, 0.2) inset;
+        }
+
+        /* 模拟参考图中的 3D 葡萄/实时流区域 */
+        #main-feed {
+            width: 95%; height: 95%; object-fit: contain;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>葡萄成熟度智能检测与决策决策舱</h1>
+    </header>
+
+    <div class="main-container">
+        <div class="panel-left">
+            <div class="tech-box">
+                <div class="corner-bottom-left"></div><div class="corner-bottom-right"></div>
+                <h3 class="box-title">成熟度实时统计</h3>
+                <div id="chart1" style="width: 100%; height: calc(100% - 30px);"></div>
+            </div>
+            <div class="tech-box">
+                <div class="corner-bottom-left"></div><div class="corner-bottom-right"></div>
+                <h3 class="box-title">环境参数监控</h3>
+                <div id="chart2" style="width: 100%; height: calc(100% - 30px);"></div>
+            </div>
+        </div>
+
+        <div class="panel-center">
+            <div class="center-visual" style="flex: 2; margin-bottom: 15px;">
+                <div style="position: absolute; top:0; left:0; width: 30px; height: 30px; border-top: 3px solid #00eaff; border-left: 3px solid #00eaff;"></div>
+                <div style="position: absolute; top:0; right:0; width: 30px; height: 30px; border-top: 3px solid #00eaff; border-right: 3px solid #00eaff;"></div>
+                <div style="position: absolute; bottom:0; left:0; width: 30px; height: 30px; border-bottom: 3px solid #00eaff; border-left: 3px solid #00eaff;"></div>
+                <div style="position: absolute; bottom:0; right:0; width: 30px; height: 30px; border-bottom: 3px solid #00eaff; border-right: 3px solid #00eaff;"></div>
+
+                <img id="main-feed" src="https://via.placeholder.com/800x600/000000/00eaff?text=Awaiting+YOLO+Vision+Stream..." alt="Visual Stream">
+            </div>
+
+            <div class="tech-box" style="flex: 1;">
+                <div class="corner-bottom-left"></div><div class="corner-bottom-right"></div>
+                <h3 class="box-title">AI 农技决策中枢 (GLM-4)</h3>
+                <div id="agent-terminal" style="color: #00ff00; font-family: monospace; height: calc(100% - 40px); overflow-y: auto;">
+                    > System Booting...<br>
+                    > Agent Localized...<br>
+                    > 等待输入图像与指令...
+                </div>
+            </div>
+        </div>
+
+        <div class="panel-right">
+            <div class="tech-box">
+                <div class="corner-bottom-left"></div><div class="corner-bottom-right"></div>
+                <h3 class="box-title">模型与控制端</h3>
+                <p style="color: #ccc; font-size: 14px;">[操作面板占位区]</p>
+                <button style="background: transparent; border: 1px solid #00eaff; color: #00eaff; padding: 8px 15px; cursor: pointer; border-radius: 4px; width: 100%; margin-top: 10px;">启动检测网络</button>
+            </div>
+            <div class="tech-box">
+                <div class="corner-bottom-left"></div><div class="corner-bottom-right"></div>
+                <h3 class="box-title">历史异常预警</h3>
+                <div style="color: #ff4444; font-size: 14px;">
+                    [警告] 摄像头 2 发现低置信度果实 (10:45)<br><br>
+                    [提示] A棚水肥状态更新 (09:30)
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 初始化图表 1 (甜甜圈图 - 模拟成熟度比例)
+        var myChart1 = echarts.init(document.getElementById('chart1'));
+        var option1 = {
+            tooltip: { trigger: 'item' },
+            legend: { top: '5%', left: 'center', textStyle: { color: '#fff' } },
+            series: [{
+                name: '成熟度分析', type: 'pie', radius: ['40%', '70%'],
+                avoidLabelOverlap: false,
+                itemStyle: { borderRadius: 5, borderColor: '#020d1c', borderWidth: 2 },
+                label: { show: false, position: 'center' },
+                data: [
+                    { value: 1048, name: '已成熟', itemStyle: { color: '#00eaff' } },
+                    { value: 735, name: '未成熟', itemStyle: { color: '#0055ff' } },
+                    { value: 580, name: '疑似病害', itemStyle: { color: '#ffaa00' } }
+                ]
+            }]
+        };
+        myChart1.setOption(option1);
+
+        // 窗口缩放时自适应
+        window.addEventListener('resize', function() {
+            myChart1.resize();
+        });
+    </script>
+</body>
+</html>

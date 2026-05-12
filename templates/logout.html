@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    登出成功
+{% endblock %}
+
+{% block content %}
+    <div class="container mt-4 text-center">
+        <h2 class="mb-4">您已成功登出。</h2>
+        <a class="btn btn-primary" href="{% url 'login' %}">重新登录</a>
+        <a class="btn btn-secondary" href="{% url 'home' %}">返回主页</a>
+    </div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1 class="mb-4">公告管理</h1>
+    <a href="{% url 'management:create_announcement' %}" class="btn btn-primary mb-3">创建新公告</a>
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <ul class="list-group">
+                {% for announcement in announcements %}
+                    <li class="list-group-item">
+                        <strong>标题:</strong> {{ announcement.title }}<br>
+                        <strong>内容:</strong> {{ announcement.content|truncatechars:100 }}<br>
+                        <strong>状态:</strong> {{ announcement.is_published|yesno:"已发布,未发布" }}<br>
+                        <a href="{% url 'management:edit_announcement' announcement.id %}" class="btn btn-primary btn-sm float-right">编辑</a>
+                        <a href="{% url 'management:delete_announcement' announcement.id %}" class="btn btn-danger btn-sm float-right mr-2">删除</a>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

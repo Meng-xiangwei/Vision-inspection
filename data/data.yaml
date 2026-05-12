@@ -1,0 +1,10 @@
+ # dataset path
+train: F:/djangoproject2_copy/data/custom_dataset/data/train/images
+val: F:/djangoproject2_copy/data/custom_dataset/data/test/images
+test: F:/djangoproject2_copy/data/custom_dataset/data/valid/images
+
+# number of classes
+nc: 4
+
+# class names
+names: ['grapes','no','stem','unripe']

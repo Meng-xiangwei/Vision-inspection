@@ -1,0 +1,50 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+venv/
+.venv/
+env/
+ENV/
+
+# --- Django ---
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+/staticfiles/
+
+# 用户上传与运行时生成（体积大、含隐私）
+/media/
+
+# --- 密钥与本地配置（勿提交真实密码） ---
+.env
+.env.*
+!.env.example
+
+# --- IDE / 工具 ---
+.idea/
+.vscode/
+*.swp
+*.swo
+.pytest_cache/
+.coverage
+htmlcov/
+
+# --- 机器学习产物（体积大，分类到 release / 网盘另行分发） ---
+*.pt
+*.pth
+*.h5
+*.onnx
+*.weights
+runs/
+logs/*.txt
+
+# 若训练数据集很大，取消下面注释或将数据集放到 Git LFS / 对象存储
+# /datasets/images/
